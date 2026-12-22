@@ -1,59 +1,38 @@
-style guide
------------
-
-Where possible when writing new code, try to stay as PEP8 compliant as possible.
-We understand that large portions of the codebase are not, but part of our
-ongoing efforts is to clean up whipsaw.
-
-major data structures
----------------------
-
-- image.table.Track: A list of track properties, including a list of indexes,
-	the isrc, cdtext, pre-emphasis flag, track number, and track type (audio
-	or data)
-
-- image.table.Index: A list of track index properties, including the track's path,
-	relative and absolute offsets within the track & disc, respectively, as
-	well as the track number and counter.
-
-- image.table.Table: An ordered list of Track objects, with their leadouts,
-	cdtext, and catalog numbers.
-
-- image.cue.CueFile: Generates an image.table.Table from a .cue file from an
-	existing rip.
-
-- image.toc.TocFile: Generates an image.table.Table from a .toc file generated
-	by `cdrdao read-toc`.
-
-notes
+style
 -----
 
-test: single rip of kings of leon - only by the night
+Run `cargo fmt` and `cargo clippy --all-targets` before committing. CI checks
+both, and that the tests pass with the oldest Rust version in Cargo.toml.
 
-track  1: frame start      0, 17811 CD frames,
-track  2: frame start  17811, 18481 CD frames
-	  ARCue.pl says  2c15499a
-track 11: frame start 166858, 25103 CD frames (14760564 audio frames)
+layout
+------
 
-191961 total CD frames
+- cli.rs, commands/: the command line, and one file per command.
 
-unicode
+- rip.rs: rips a disc: test and copy passes, verification, encoding, tagging.
+  cdparanoia.rs, cdrdao.rs and ffmpeg.rs run the programs that do the work.
+
+- table.rs: the layout of a disc: tracks with their indexes, ISRC, CD-Text and
+  flags, plus the disc IDs computed from it. toc.rs makes one from the output of
+  `cdrdao read-toc`, cue.rs from a .cue file.
+
+- metadata.rs: what is known about a release, whichever source it came from:
+  musicbrainz.rs, freedb.rs, discogs.rs or cdtext.rs.
+
+- art/: cover art sources and image conversion. tags.rs writes tags.
+
+- accuraterip.rs, audio.rs: the AccurateRip database and its checksums.
+
+- riplog.rs, yaml.rs: the rip log.
+
+- cleanup.rs: stops programs and removes temporary files on Ctrl-C.
+
+testing
 -------
-- All text files should be read and written as unicode.
-- All strings that came from the outside should be converted to unicode objects.
-- Use asserts liberally to ensure this so we catch problems earlier.
-- All gst.parse_launch() pipelines should be passed as utf-8; use
-  encode('utf-8')
-- whipsaw.extern.log.log is not unicode-safe; don't pass it unicode objects;
-  for example, always use %r to log paths
-- run with RIP_DEBUG=5 once in a while to catch unicode/logging errors.
-- Also use unicode prefix/suffix in tempfile.* methods; to force unicode.
-- filesystems on Unix do not have an encoding.  file names are bytes.
-  However, most distros default to a utf-8 interpretation
-- You can either treat paths as byte strings all the way without interpreting
-  (even when writing them to other files), or assume utf-8 on in and out.
-- also direct output to a file; redirection sets codec to ASCII and brings out
-  unicode bugs
+
+Unit tests are next to the code. tests/cli.rs runs the whole program against a
+made-up disc: tests/stand-ins has scripts that act as cd-paranoia and cdrdao,
+and a small web server inside the test answers all requests.
 
 CDROMS
 ------

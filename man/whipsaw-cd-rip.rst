@@ -23,7 +23,8 @@ Options
 |     Show this help message and exit
 
 | **-R** *<RELEASE_ID>* | **--release-id** *<RELEASE_ID>*
-|     MusicBrainz release id to match to (if there are multiple)
+|     MusicBrainz release ID to match to (if there are multiple); its last few
+|     characters are enough
 
 | **-p** | **--prompt**
 |     Prompt if there are multiple matching releases
@@ -31,8 +32,12 @@ Options
 | **-c** *<COUNTRY>* | **--country** *<COUNTRY>*
 |     Filter releases by country
 
-| **-L** *<LOGGER<* | **--logger** *<LOGGER>*
-|     Logger to use
+| **--search** *<TEXT>*
+|     Artist and title to search Discogs for if MusicBrainz and FreeDB don't
+|     know the disc
+
+| **-L** *<LOGGER>* | **--logger** *<LOGGER>*
+|     Logger to use; "whipsaw" is the only one
 
 | **-o** *<OFFSET>* | **--offset** *<OFFSET>*
 |     Sample read offset
@@ -62,7 +67,7 @@ Options
 |     whether to continue ripping if the disc is a CD-R
 
 | **-C** | **--cover-art** *file embed complete*
-|     Fetch cover art and save it as standalone file, embed into FLAC files or
+|     Fetch cover art and save it as standalone file, embed into tracks or
 |     perform both actions: file, embed, complete option values respectively
 
 | **-r** | **--max-retries** *<RETRIES>*
@@ -86,7 +91,7 @@ Template schemes
 | - %n: track title
 | - %s: track sort name
 
-| Disc files (.cue, .log, .m3u) are named according to the disc template,
+| Disc files (.cue, .log, .m3u, .toc) are named according to the disc template,
 | filling in the variables and adding the file extension. Variables for both
 | disc and track template are:
 

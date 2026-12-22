@@ -1,0 +1,19 @@
+#!/bin/sh
+# Stands in for cdrdao: "reads" the disc described by the files in $FAKE_DISC.
+echo 'Cdrdao version 1.2.4 - (C) Andreas Mueller <andreas@daneb.de>' >&2
+case "$1" in
+    read-toc)
+        for output; do :; done
+        echo ' 1      AUDIO   0      00:00:00(     0)     00:04:00(   300)' >&2
+        echo 'Analyzing track 01 (AUDIO): start 00:00:00, length 00:04:00...' >&2
+        cp "$FAKE_DISC/disc.toc" "$output"
+        ;;
+    disk-info)
+        if [ -e "$FAKE_DISC/cdr" ]; then
+            echo 'CD-R medium          : Taiyo Yuden'
+        else
+            echo 'CD-R medium          : n/a'
+        fi
+        ;;
+    *) exit 1 ;;
+esac

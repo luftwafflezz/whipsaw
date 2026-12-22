@@ -13,7 +13,7 @@ Retrieve information about the currently inserted CD
 Synopsis
 ========
 
-| whipsaw cd info [**-R** *<RELEASE_ID>*] [**-p**] [**-c** *<COUNTRY>*]
+| whipsaw cd info [**-R** *<RELEASE_ID>*] [**-p**] [**-c** *<COUNTRY>*] [**--search** *<TEXT>*]
 | whipsaw cd info **-h**
 
 Options
@@ -23,7 +23,8 @@ Options
 |     Show this help message and exit
 
 | **-R** *<RELEASE_ID>* | **--release-id** *<RELEASE_ID>*
-|     MusicBrainz release id to match to (if there are multiple)
+|     MusicBrainz release ID to match to (if there are multiple); its last few
+|     characters are enough
 
 | **-p** | **--prompt**
 |     Prompt if there are multiple matching releases
@@ -31,6 +32,9 @@ Options
 | **-c** *<COUNTRY>* | **--country** *<COUNTRY>*
 |     Filter releases by country
 
+| **--search** *<TEXT>*
+|     Artist and title to search Discogs for if MusicBrainz and FreeDB don't
+|     know the disc
 
 See Also
 ========

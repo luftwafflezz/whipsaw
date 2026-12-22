@@ -1,0 +1,34 @@
+[package]
+name = "whipsaw"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.89"
+description = "A CD-DA ripper prioritising accuracy over speed (a fork of whipper)"
+authors = ["Ian Vidricksen <ividricksen@gmail.com>"]
+license = "GPL-3.0-or-later"
+repository = "https://github.com/luftwafflezz/whipsaw"
+readme = "README.md"
+keywords = ["cd", "ripper", "accuraterip", "musicbrainz", "flac"]
+categories = ["command-line-utilities", "multimedia::audio"]
+publish = false
+
+[dependencies]
+base64 = "0.22"
+clap = { version = "4", features = ["derive", "string", "wrap_help"] }
+crc32fast = "1"
+ctrlc = { version = "3", features = ["termination"] }
+image = { version = "0.25", default-features = false, features = ["gif", "jpeg", "png", "webp"] }
+libc = "0.2"
+lofty = "0.26"
+quick-xml = "0.43"
+regex = "1"
+serde_json = { version = "1", features = ["preserve_order"] }
+sha1 = "0.10"
+sha2 = "0.10"
+tempfile = "3"
+unicode-normalization = "0.1"
+ureq = { version = "3", default-features = false, features = ["gzip", "platform-verifier", "rustls"] }
+
+[profile.release]
+lto = "thin"
+strip = true
