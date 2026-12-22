@@ -1,0 +1,57 @@
+#!/bin/sh
+# Stands in for cd-paranoia: copies audio from $FAKE_DISC/audio, which holds
+# the raw samples of a whole disc. $FAKE_DISC/starts has the first frame of
+# each track, one per line, beginning with 0 for the hidden audio before
+# track 1. Further files make it misbehave:
+#   noise-N  the next reads of track N differ from each other, one per line
+#   slow     never finish
+if [ "$1" = -V ]; then
+    echo 'cdparanoia III release 10.2 libcdio 2.1.0 x86_64-pc-linux-gnu' >&2
+    exit 0
+fi
+offset=0
+while [ $# -gt 2 ]; do
+    case "$1" in
+        --sample-offset=*) offset=${1#*=} ;;
+        --force-cdrom-device) shift ;;
+    esac
+    shift
+done
+output=$2
+
+# Turns TRACK[HH:MM:SS.FF] into a frame on the disc.
+frame() {
+    start=$(sed -n "$((${1%%\[*} + 1))p" "$FAKE_DISC/starts")
+    echo "$1" | tr '[:.]' '    ' | awk -v start="$start" '{ print start + (($2 * 60 + $3) * 60 + $4) * 75 + $5 }'
+}
+first=$(frame "${1%%-*}")
+last=$(frame "${1#*-}")
+track=${1%%\[*}
+frames=$((last - first + 1))
+
+if [ -e "$FAKE_DISC/slow" ]; then
+    echo started > "$output"
+    echo "##: 0 [read] @ $((first * 1176))" >&2
+    exec sleep 60
+fi
+
+le32() {
+    printf "\\$(printf %o $(($1 & 255)))\\$(printf %o $(($1 >> 8 & 255)))"
+    printf "\\$(printf %o $(($1 >> 16 & 255)))\\$(printf %o $(($1 >> 24 & 255)))"
+}
+size=$((frames * 2352))
+{
+    printf 'RIFF'; le32 $((size + 36)); printf 'WAVEfmt '; le32 16
+    printf '\001\000\002\000'; le32 44100; le32 176400; printf '\004\000\020\000data'; le32 $size
+    if [ -s "$FAKE_DISC/noise-$track" ]; then
+        head -n 1 "$FAKE_DISC/noise-$track" | head -c 4 | cat - /dev/zero | head -c $size
+        sed -i 1d "$FAKE_DISC/noise-$track"
+    else
+        # The drive is off by the number of samples in "offset".
+        skip=$((first * 2352 + (offset - $(cat "$FAKE_DISC/offset")) * 4))
+        { [ $skip -ge 0 ] || head -c $((-skip)) /dev/zero
+          tail -c +$(((skip > 0 ? skip : 0) + 1)) "$FAKE_DISC/audio"; cat /dev/zero; } | head -c $size
+    fi
+} > "$output"
+echo "##: 0 [read] @ $(((last + 1) * 1176))" >&2
+echo "##: -2 [wrote] @ $(((last + 1) * 1176 - 1))" >&2
