@@ -54,11 +54,7 @@ pub fn crc32(samples: &[u8]) -> u32 {
 
 /// The largest absolute sample value, 0 to 32768.
 pub fn peak(samples: &[u8]) -> u32 {
-    samples
-        .chunks_exact(2)
-        .map(|s| u32::from(i16::from_le_bytes([s[0], s[1]]).unsigned_abs()))
-        .max()
-        .unwrap_or(0)
+    samples.as_chunks().0.iter().map(|s| u32::from(i16::from_le_bytes(*s).unsigned_abs())).max().unwrap_or(0)
 }
 
 /// AccurateRip version 1 and 2 checksums of a track.
@@ -70,8 +66,8 @@ pub fn accuraterip_checksums(samples: &[u8], number: usize, total: usize) -> (u3
     let first = if number == 1 { SKIPPED_SAMPLES } else { 1 };
     let last = if number == total { count.saturating_sub(SKIPPED_SAMPLES) } else { count };
     let (mut low, mut high) = (0u32, 0u32);
-    for (i, sample) in samples.chunks_exact(4).enumerate().take(last).skip(first - 1) {
-        let sample = u32::from_le_bytes([sample[0], sample[1], sample[2], sample[3]]);
+    for (i, sample) in samples.as_chunks().0.iter().enumerate().take(last).skip(first - 1) {
+        let sample = u32::from_le_bytes(*sample);
         let product = u64::from(sample) * (i as u64 + 1);
         low = low.wrapping_add(product as u32);
         high = high.wrapping_add((product >> 32) as u32);

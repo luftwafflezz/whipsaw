@@ -54,7 +54,9 @@ pub fn parse(mut data: &[u8]) -> Result<Vec<Response>> {
             disc_id2: format!("{:08x}", word(&entry[5..])),
             cddb_disc_id: format!("{:08x}", word(&entry[9..])),
             tracks: entry[13..]
-                .chunks_exact(9)
+                .as_chunks::<9>()
+                .0
+                .iter()
                 .map(|t| ResponseTrack { confidence: t[0], checksum: word(&t[1..]) })
                 .collect(),
         });

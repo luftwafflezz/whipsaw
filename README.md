@@ -126,7 +126,7 @@ output_directory = ~/Music/rips
 To debug a failing command, run it with `WHIPSAW_DEBUG=DEBUG WHIPSAW_LOGFILE=whipsaw.log` set and attach the log to a report on the [issue tracker](https://github.com/luftwafflezz/whipsaw/issues).
 
 ```bash
-cargo test                   # needs ffmpeg, but no drive and no network
+cargo test                   # needs cd-paranoia, cdrdao and ffmpeg, but no drive and no network
 cargo clippy --all-targets
 ```
 

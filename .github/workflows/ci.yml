@@ -25,10 +25,10 @@ jobs:
           rustup toolchain install ${{ matrix.rust-version }} --profile minimal
           rustup default ${{ matrix.rust-version }}
 
-      - name: Install ffmpeg
+      - name: Install the programs whipsaw runs
         run: |
           sudo apt-get -qq update
-          sudo apt-get -qq install --no-install-recommends ffmpeg
+          sudo apt-get -qq install --no-install-recommends cd-paranoia cdrdao ffmpeg
 
       - name: Run tests
         run: cargo test --locked
