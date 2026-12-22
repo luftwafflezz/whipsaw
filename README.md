@@ -31,8 +31,6 @@ yay -S whipsaw
 paru -S whipsaw
 ```
 
-The same PKGBUILD is in [packaging/arch](packaging/arch) if you'd rather build it yourself with `makepkg -si`.
-
 **From source**, with [Rust](https://www.rust-lang.org/tools/install) 1.89 or newer and a C compiler:
 
 ```bash
