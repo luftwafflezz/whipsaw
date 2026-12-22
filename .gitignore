@@ -1,29 +1,10 @@
-*.pyc
-INSTALL
-py-compile
-REVISION
-*.o
-*.so
+# Rust build output
+/target/
 
-# For Python development using Eclipse IDE
-.project
-.pydevproject
+# Man pages (built by make -C man)
+/man/*.1
 
-# setup.py install generated files
-build/
-dist/
-*.egg-info/
-.eggs/
-*.whl
-
-# From coverage report
-.coverage
-htmlcov/
-.pytest_cache/
-
-# Local virtualenvs, editor and tool state
-.venv/
-venv/
+# Local environment, editor and tool state
 .env
 .idea/
 .vscode/
@@ -34,6 +15,3 @@ packaging/arch/src/
 packaging/arch/pkg/
 packaging/arch/*.tar.gz
 packaging/arch/*.pkg.tar.*
-
-# Rust build output
-/target/

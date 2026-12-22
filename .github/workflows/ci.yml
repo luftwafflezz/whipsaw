@@ -6,63 +6,53 @@ on:
   pull_request:
     branches: [develop, main]
 
+env:
+  CARGO_TERM_COLOR: always
+
 jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+        # The oldest supported version is rust-version in Cargo.toml.
+        rust-version: ["1.89", "stable"]
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0  # setuptools_scm needs full history for versioning
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python-version }}
+      - name: Install Rust
+        run: |
+          rustup toolchain install ${{ matrix.rust-version }} --profile minimal
+          rustup default ${{ matrix.rust-version }}
 
-      - name: Install system dependencies
+      - name: Install ffmpeg
         run: |
           sudo apt-get -qq update
-          sudo apt-get -qq install --no-install-recommends \
-            cd-paranoia cdrdao flac ffmpeg git \
-            libcdio-dev libdiscid-dev \
-            libiso9660-dev libsndfile1-dev sox swig
+          sudo apt-get -qq install --no-install-recommends ffmpeg
 
-      - name: Install whipsaw and test dependencies
-        run: |
-          pip install --upgrade pip
-          pip install -e ".[cover_art,test]"
-
-      - name: Run unit tests
-        run: python -m unittest discover
+      - name: Run tests
+        run: cargo test --locked
 
   lint:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
+      - name: Install Rust
+        run: |
+          rustup toolchain install stable --profile minimal --component clippy,rustfmt
+          rustup default stable
 
-      - name: Install flake8
-        run: pip install flake8
+      - name: Check formatting
+        run: cargo fmt --check
 
-      - name: Run flake8
-        run: flake8 --benchmark --statistics whipsaw/
+      - name: Run clippy
+        run: cargo clippy --locked --all-targets -- --deny warnings
 
   man:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
 
       - name: Install docutils
         run: |
@@ -70,4 +60,4 @@ jobs:
           sudo apt-get -qq install --no-install-recommends python3-docutils
 
       - name: Build man pages
-        run: cd man && make
+        run: make -C man

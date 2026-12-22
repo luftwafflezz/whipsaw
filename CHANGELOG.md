@@ -1,5 +1,48 @@
 # Change Log
 
+Versions up to v0.10.0 below are those of whipper, which whipsaw is a fork of.
+
+## whipsaw v1.0.0 (unreleased)
+
+whipsaw is now written in Rust. It is one program that needs neither Python nor any libraries; it still runs `cd-paranoia`, `cdrdao`, `ffmpeg` and `eject`. `sox` is no longer needed.
+
+Commands, options, exit codes, the config file, file names, tags, cue sheets and the layout of the rip log are the same as in 0.1.1, except for what is listed here.
+
+**Removed:**
+
+- External logger plugins (they were Python packages). `--logger whipsaw` is still accepted.
+- The `accuraterip-checksum` script, which 0.1.1 didn't install.
+
+**Changed:**
+
+- Cover art and Discogs lookups always work; they needed optional Python packages before.
+- The rip log says "Found, NO exact match" when AccurateRip knows the disc but no checksum matches. It used to say that the track wasn't in the database.
+- The `.toc` file gets the same name as the other disc files, and a disc that was already ripped is noticed before its table of contents is read in full.
+- When encoding a track fails, the rip stops with ffmpeg's error. It used to read the track again, up to five times.
+- `cd info` is quicker, because it no longer reads the full table of contents, and accepts CD-Rs.
+- `image verify` checks every cue sheet it is given, and handles hidden tracks and pregaps. It refuses lossy files, whose checksums can never match.
+- `mblookup` always lists the tracks, and exits with 1 for an invalid ID.
+- `-d` works even if no drive is detected.
+- Ctrl-C stops the running program and removes temporary files.
+- Saving a setting keeps the comments in the config file.
+- Embedded and saved cover art uses JPEG quality 90 instead of 75.
+- `--help` is laid out differently.
+
+**Fixed:**
+
+- Rips to ALAC, MP3, Vorbis and AAC stopped at the end without writing a log.
+- Rips to Opus always failed verification.
+- `INDEX 02` and later had wrong positions in cue sheets.
+- `%x` and `%X` in templates were always "flac", whatever the format.
+- `%s` in a track template failed for hidden tracks.
+- A disc template without a directory failed.
+- A relative `--working-directory` was applied twice.
+- `--drive-auto-close True` turned closing the tray off.
+- `--eject failure` had no effect when a rip failed.
+- Untitled tracks in CD-Text shifted the titles after them.
+- With several matching releases, one with exactly the right length wasn't seen as the closest.
+- The AccurateRip checksum of the last audio track was wrong on discs that end with a data track.
+
 ## [Unreleased](https://github.com/whipper-team/whipper/tree/HEAD)
 
 [Full Changelog](https://github.com/whipper-team/whipper/compare/v0.10.0...HEAD)

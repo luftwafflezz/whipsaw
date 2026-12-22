@@ -13,7 +13,7 @@ Verifies the image from the given .cue files against the AccurateRip database
 Synopsis
 ========
 
-| whipsaw image verify *<CUEFILE>*
+| whipsaw image verify *<CUEFILE>*...
 | whipsaw image verify **-h**
 
 Options
@@ -25,7 +25,7 @@ Options
 Arguments
 =========
 
-| *<CUEFILE>*  CUE file to load rip image from
+| *<CUEFILE>*  CUE files to load rip images from
 
 See Also
 ========

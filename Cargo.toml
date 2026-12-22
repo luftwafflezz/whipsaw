@@ -2,7 +2,7 @@
 name = "whipsaw"
 version = "1.0.0"
 edition = "2021"
-rust-version = "1.88"
+rust-version = "1.89"
 description = "A CD-DA ripper prioritising accuracy over speed (a fork of whipper)"
 authors = ["Ian Vidricksen <ividricksen@gmail.com>"]
 license = "GPL-3.0-or-later"

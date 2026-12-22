@@ -11,16 +11,16 @@ whipsaw is an unofficial fork of [whipper](https://github.com/whipper-team/whipp
 - Metadata from MusicBrainz, then FreeDB, then Discogs (with `--search`), then the disc's own CD-Text
 - Cover art from the Cover Art Archive (release, then release-group), then iTunes, then fanart.tv, Discogs or Last.fm (those three need keys); embedded pictures are re-read from disk to confirm they were written
 - Output via ffmpeg as FLAC (default), WAV, ALAC, MP3, Opus, Vorbis or AAC, tagged correctly for each container
-- A rip log recording the AccurateRip results and which metadata and cover art sources were used
+- A rip log recording the checksums, the AccurateRip results and which metadata and cover art sources were used
 
 ## Install
 
-You need Python 3.9+, a C compiler and the libsndfile headers (they build the AccurateRip extension), plus:
+whipsaw is a single program. It runs these, which every distribution packages:
 
-- programs: `cd-paranoia` (libcdio-paranoia), `cdrdao`, `ffmpeg`, `sox` (with `soxi`) and `eject`
-- libraries: libsndfile and libdiscid
-- Python packages: musicbrainzngs, mutagen, pycdio, discid, ruamel.yaml and packaging
-- optional: Pillow and requests (cover art and Discogs; skipped with a warning if missing) and coloredlogs
+- `cd-paranoia` (often in a package called libcdio-paranoia)
+- `cdrdao`
+- `ffmpeg`
+- `eject` (part of util-linux on Arch; its own package on Debian and Ubuntu)
 
 **Arch Linux:** install [whipsaw from the AUR](https://aur.archlinux.org/packages/whipsaw) with your AUR helper. It conflicts with the `whipper` package, so remove that first.
 
@@ -33,14 +33,18 @@ paru -S whipsaw
 
 The same PKGBUILD is in [packaging/arch](packaging/arch) if you'd rather build it yourself with `makepkg -si`.
 
-**From source**, in a virtualenv:
+**From source**, with [Rust](https://www.rust-lang.org/tools/install) 1.89 or newer and a C compiler:
 
 ```bash
 git clone https://github.com/luftwafflezz/whipsaw.git && cd whipsaw
-pip install ".[cover_art]"
+cargo install --locked --path .
 ```
 
-pycdio's PyPI release can fail to build on newer Pythons (it does on 3.14). If it does, install your distro's `python-pycdio` and create the virtualenv with `--system-site-packages`.
+This puts `whipsaw` in `~/.cargo/bin`.
+
+### Upgrading from 0.1
+
+Version 1.0.0 is a rewrite in Rust. Commands, options, the config file, file names and rip logs stay the same, so there is nothing to migrate. External logger plugins written in Python no longer work. If you installed 0.1 with pip, uninstall it first (`pip uninstall whipsaw`) so the old command doesn't get in the way. The [changelog](CHANGELOG.md) has the full list of changes.
 
 ## Usage
 
@@ -122,11 +126,11 @@ output_directory = ~/Music/rips
 To debug a failing command, run it with `WHIPSAW_DEBUG=DEBUG WHIPSAW_LOGFILE=whipsaw.log` set and attach the log to a report on the [issue tracker](https://github.com/luftwafflezz/whipsaw/issues).
 
 ```bash
-pip install -e ".[cover_art,test]"
-python -m unittest discover
+cargo test                   # needs ffmpeg, but no drive and no network
+cargo clippy --all-targets
 ```
 
-The man pages are built with `make -C man` (needs docutils).
+[HACKING](HACKING) describes how the code is laid out. The man pages are built with `make -C man` (needs docutils). `whipsaw(1)` lists every setting.
 
 ## License and credits
 

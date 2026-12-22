@@ -45,6 +45,13 @@ Modifications:
   flake8 violations, a test that wrote a real file into the source tree
   as a side effect, and a couple of resource/file-descriptor leaks.
 
+- Rewritten in Rust for version 1.0.0 (December 2026). The Python code,
+  and the C extension computing AccurateRip checksums (by Leo Bogert and
+  Andreas Oberritter), were replaced by a Rust program that follows them
+  closely: commands, options, configuration, file names and rip logs are
+  meant to stay the same. It is a derived work of whipper; test data in
+  tests/fixtures is mostly whipper's. CHANGELOG.md lists the differences.
+
 This fork remains licensed under the GNU General Public License v3 (or,
 per the original files' own headers, any later version), same as the
 original. See LICENSE for the full license text.

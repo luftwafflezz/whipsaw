@@ -10,7 +10,7 @@ same time by running (requires `make`):
 
 or this way (without make):
 
-   for manpage in *.rst; do rst2man --exit-status=2 --report=1 --debug ${manpage} "${manpage%%.*}".1 ; done
+    for manpage in *.rst; do rst2man --exit-status=2 --report=1 --debug ${manpage} "${manpage%%.*}".1 ; done
 
 The directory can be cleaned of generated man pages by running:
 
