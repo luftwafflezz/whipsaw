@@ -142,8 +142,7 @@ fn float(value: f64) -> String {
     if value != 0.0 && value.abs() < 1e-4 {
         let text = format!("{value:e}");
         let (mantissa, exponent) = text.split_once("e-").unwrap_or((&text, "0"));
-        let point = if mantissa.contains('.') { "" } else { ".0" };
-        format!("{mantissa}{point}e-{exponent:0>2}")
+        format!("{mantissa}e-{exponent:0>2}")
     } else {
         format!("{value:?}")
     }
@@ -218,7 +217,7 @@ mod tests {
         assert_eq!(float(1.0), "1.0");
         assert_eq!(float(0.0), "0.0");
         assert_eq!(float(0.000031), "3.1e-05");
-        assert_eq!(float(0.00003), "3.0e-05");
+        assert_eq!(float(0.00003), "3e-05");
         assert_eq!(float(0.000122), "0.000122");
     }
 }

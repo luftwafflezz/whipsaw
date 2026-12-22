@@ -297,12 +297,8 @@ fn rip_disc(
     }
     let output_directory = expand_user(&arguments.output_directory);
     let disc_name = |metadata: Option<&DiscMetadata>| {
-        let names = Names {
-            disc_id: &disc.id,
-            metadata,
-            extension: plan.format.extension(),
-            filter: plan.filter,
-        };
+        let names =
+            Names { disc_id: &disc.id, metadata, extension: plan.format.extension(), filter: plan.filter };
         names.path(&output_directory, &arguments.disc_template, None)
     };
     if disc.metadata.is_some() {

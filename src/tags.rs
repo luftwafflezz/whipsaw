@@ -134,7 +134,7 @@ fn mp4(tags: &Tags) -> Ilst {
             tags.get(&format!("{name}{what}")).and_then(|v| v.parse().ok()).unwrap_or(0)
         };
         let ([a, b], [c, d]) = (number("NUMBER").to_be_bytes(), number("TOTAL").to_be_bytes());
-        if (a, b) != (0, 0) {
+        if tags.get(&format!("{name}NUMBER")).is_some() {
             // Track positions have two more bytes at the end than disc positions.
             let mut data = vec![0, 0, a, b, c, d];
             if name == "TRACK" {

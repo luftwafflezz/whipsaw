@@ -81,7 +81,7 @@ impl Ripper<'_> {
         let mut isrc = None;
         if let Some(details) = number.checked_sub(1).map(|i| &table.tracks[i]) {
             track.pregap = details.pregap();
-            track.pre_emphasis = Some(details.pre_emphasis);
+            track.pre_emphasis = details.pre_emphasis;
             isrc = details.isrc.as_deref();
         }
 

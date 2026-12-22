@@ -74,7 +74,7 @@ fn track_entry(track: &TrackResult, filename: &str) -> Yaml {
     }
     let peak = format!("{:.6}", f64::from(track.peak) / 32768.0);
     add(&mut entry, "Peak level", Yaml::Float(peak.parse().unwrap_or(0.0)));
-    add(&mut entry, "Pre-emphasis", track.pre_emphasis);
+    add(&mut entry, "Pre-emphasis", track.pre_emphasis.then_some(true));
     if track.copy_speed > 0.0 {
         add(&mut entry, "Extraction speed", format!("{:.1} X", track.copy_speed));
     }

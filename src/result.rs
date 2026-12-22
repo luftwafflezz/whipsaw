@@ -13,8 +13,7 @@ pub struct TrackResult {
     pub filename: Option<String>,
     /// In frames.
     pub pregap: i64,
-    /// Not known for hidden audio.
-    pub pre_emphasis: Option<bool>,
+    pub pre_emphasis: bool,
     /// Largest absolute sample value.
     pub peak: u32,
     /// 1.0 when no sector had to be read again.
